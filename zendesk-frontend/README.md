@@ -1,59 +1,102 @@
-# ZendeskFrontend
+# ZenDesk Labs — Frontend
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.7.
+Angular 21 SPA for the ZenDesk Labs product catalogue. Communicates with the [Products.API backend](../zendesk-backend/README.md) over REST using JWT Bearer authentication.
 
-## Development server
+---
 
-To start a local development server, run:
+## Table of Contents
+
+- [Tech Stack](#tech-stack)
+- [Project Structure](#project-structure)
+- [Prerequisites](#prerequisites)
+- [Getting Started](#getting-started)
+- [Proxy Configuration](#proxy-configuration)
+- [Running Tests](#running-tests)
+- [Build](#build)
+
+---
+
+## Tech Stack
+
+| Dependency | Version |
+|-----------|---------|
+| Angular | 21 |
+| Angular Material + CDK | 21 |
+| RxJS | 7.8 |
+| TypeScript | 5.9 |
+
+---
+
+## Project Structure
+
+```
+src/app/
+├── core/            # Singleton services, HTTP interceptors, guards
+├── features/
+│   ├── auth/        # Login page · token service
+│   └── products/    # Product list · create form · colour filter
+└── shared/          # Reusable components, pipes, directives
+```
+
+---
+
+## Prerequisites
+
+| Tool | Version |
+|------|---------|
+| [Node.js](https://nodejs.org/) | 18+ |
+| [Angular CLI](https://angular.dev/tools/cli) | 21+ |
+
+Install the CLI globally if needed:
 
 ```bash
+npm install -g @angular/cli
+```
+
+---
+
+## Getting Started
+
+```bash
+npm install
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+The app runs at `http://localhost:4200`. Start the backend first so the API calls resolve — see the [backend README](../zendesk-backend/README.md#getting-started).
 
-## Code scaffolding
+---
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Proxy Configuration
 
-```bash
-ng generate component component-name
+`proxy.conf.json` forwards all `/api/*` requests to the backend during development:
+
+```json
+{
+  "/api": {
+    "target": "http://localhost:5000",
+    "secure": false
+  }
+}
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+This is wired into `ng serve` via `angular.json`, so no manual CORS setup is needed locally.
 
-```bash
-ng generate --help
-```
+---
 
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+## Running Tests
 
 ```bash
 ng test
 ```
 
-## Running end-to-end tests
+Uses [Vitest](https://vitest.dev/) as the test runner.
 
-For end-to-end (e2e) testing, run:
+---
+
+## Build
 
 ```bash
-ng e2e
+ng build
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Compiled output is written to `dist/`. The production build applies tree-shaking, minification, and differential loading for optimal performance.
