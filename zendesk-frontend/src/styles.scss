@@ -1,0 +1,63 @@
+@use '@angular/material' as mat;
+
+html {
+  color-scheme: light dark;
+  @include mat.theme((
+    color: (
+      primary: mat.$azure-palette,
+      tertiary: mat.$blue-palette,
+    ),
+    typography: Roboto,
+    density: 0,
+  ));
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap');
+@import url('https://fonts.googleapis.com/icon?family=Material+Icons');
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Roboto, 'Helvetica Neue', sans-serif;
+  background-color: var(--mat-sys-background);
+  color: var(--mat-sys-on-background);
+  min-height: 100vh;
+}
+
+.page-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+.mat-elevation-z3 {
+  box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+}
+
+.spacer {
+  flex: 1 1 auto;
+}
+
+/* Dialog panel — remove default top padding so custom header sits flush */
+.product-dialog-panel .mat-mdc-dialog-container .mdc-dialog__surface {
+  border-radius: 16px !important;
+  overflow: hidden;
+}
+
+.product-dialog-panel mat-dialog-content,
+.product-dialog-panel .mat-mdc-dialog-content {
+  padding: 16px 20px 8px !important;
+  max-height: 70vh;
+}
+
+/* Snackbar colors */
+.snack-success .mdc-snackbar__surface {
+  background-color: #2e7d32 !important;
+}
+
+.snack-error .mdc-snackbar__surface {
+  background-color: #c62828 !important;
+}

@@ -1,0 +1,17 @@
+D:\My Apps\ZenDesk Labs\zendesk-backend\src\Products.Application\bin\Debug\net8.0\Products.Application.deps.json
+D:\My Apps\ZenDesk Labs\zendesk-backend\src\Products.Application\bin\Debug\net8.0\Products.Application.dll
+D:\My Apps\ZenDesk Labs\zendesk-backend\src\Products.Application\bin\Debug\net8.0\Products.Application.pdb
+D:\My Apps\ZenDesk Labs\zendesk-backend\src\Products.Application\bin\Debug\net8.0\Products.Core.dll
+D:\My Apps\ZenDesk Labs\zendesk-backend\src\Products.Application\bin\Debug\net8.0\Products.Core.pdb
+D:\My Apps\ZenDesk Labs\zendesk-backend\src\Products.Application\obj\Debug\net8.0\Products.Application.csproj.AssemblyReference.cache
+D:\My Apps\ZenDesk Labs\zendesk-backend\src\Products.Application\obj\Debug\net8.0\Products.Application.GeneratedMSBuildEditorConfig.editorconfig
+D:\My Apps\ZenDesk Labs\zendesk-backend\src\Products.Application\obj\Debug\net8.0\Products.Application.AssemblyInfoInputs.cache
+D:\My Apps\ZenDesk Labs\zendesk-backend\src\Products.Application\obj\Debug\net8.0\Products.Application.AssemblyInfo.cs
+D:\My Apps\ZenDesk Labs\zendesk-backend\src\Products.Application\obj\Debug\net8.0\Products.Application.csproj.CoreCompileInputs.cache
+D:\My Apps\ZenDesk Labs\zendesk-backend\src\Products.Application\obj\Debug\net8.0\Products.B05A2103.Up2Date
+D:\My Apps\ZenDesk Labs\zendesk-backend\src\Products.Application\obj\Debug\net8.0\Products.Application.dll
+D:\My Apps\ZenDesk Labs\zendesk-backend\src\Products.Application\obj\Debug\net8.0\refint\Products.Application.dll
+D:\My Apps\ZenDesk Labs\zendesk-backend\src\Products.Application\obj\Debug\net8.0\Products.Application.pdb
+D:\My Apps\ZenDesk Labs\zendesk-backend\src\Products.Application\obj\Debug\net8.0\ref\Products.Application.dll
+D:\My Apps\ZenDesk Labs\zendesk-backend\src\Products.Application\bin\Debug\net8.0\Products.Application.xml
+D:\My Apps\ZenDesk Labs\zendesk-backend\src\Products.Application\obj\Debug\net8.0\Products.Application.xml

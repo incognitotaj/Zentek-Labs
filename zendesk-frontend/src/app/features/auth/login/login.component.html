@@ -1,0 +1,83 @@
+<div class="login-page">
+  <mat-card class="login-card">
+    <mat-card-header>
+      <div class="logo-area">
+        <mat-icon class="logo-icon">inventory_2</mat-icon>
+        <h1 class="app-title">Zentek Labs</h1>
+        <p class="app-subtitle">Products Management</p>
+      </div>
+    </mat-card-header>
+
+    <mat-card-content>
+      <form [formGroup]="form" (ngSubmit)="onSubmit()" class="login-form">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Username</mat-label>
+          <input
+            matInput
+            formControlName="username"
+            placeholder="Enter your username"
+            autocomplete="username"
+          />
+          <mat-icon matPrefix>person</mat-icon>
+          @if (form.controls.username.hasError('required')) {
+            <mat-error>Username is required</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Password</mat-label>
+          <input
+            matInput
+            formControlName="password"
+            [type]="hidePassword() ? 'password' : 'text'"
+            placeholder="Enter your password"
+            autocomplete="current-password"
+          />
+          <mat-icon matPrefix>lock</mat-icon>
+          <button
+            mat-icon-button
+            matSuffix
+            type="button"
+            (click)="hidePassword.set(!hidePassword())"
+            [attr.aria-label]="hidePassword() ? 'Show password' : 'Hide password'"
+          >
+            <mat-icon>{{ hidePassword() ? 'visibility_off' : 'visibility' }}</mat-icon>
+          </button>
+          @if (form.controls.password.hasError('required')) {
+            <mat-error>Password is required</mat-error>
+          }
+        </mat-form-field>
+
+        <button
+          type="submit"
+          class="submit-btn"
+          [disabled]="form.invalid || loading()"
+          [class.is-loading]="loading()"
+        >
+          <span class="btn-shimmer"></span>
+          <span class="btn-content">
+            @if (loading()) {
+              <span class="loading-ring">
+                <svg viewBox="0 0 24 24" class="ring-svg">
+                  <circle cx="12" cy="12" r="9" class="ring-track" />
+                  <circle cx="12" cy="12" r="9" class="ring-fill" />
+                </svg>
+              </span>
+              <span>Signing in…</span>
+            } @else {
+              <mat-icon class="btn-icon">arrow_forward</mat-icon>
+              <span>Sign In</span>
+            }
+          </span>
+        </button>
+      </form>
+    </mat-card-content>
+
+    <mat-card-footer>
+      <p class="demo-hint">
+        <mat-icon class="hint-icon">info</mat-icon>
+        Demo: any non-empty username &amp; password will work.
+      </p>
+    </mat-card-footer>
+  </mat-card>
+</div>

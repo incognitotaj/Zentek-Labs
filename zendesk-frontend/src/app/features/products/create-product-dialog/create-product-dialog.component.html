@@ -1,0 +1,133 @@
+<div class="dialog-header">
+  <div class="dialog-header-icon">
+    <mat-icon>inventory_2</mat-icon>
+  </div>
+  <div class="dialog-header-text">
+    <h2 class="dialog-title">New Product</h2>
+    <p class="dialog-subtitle">Fill in the details below to add a product</p>
+  </div>
+  <button mat-icon-button class="close-btn" (click)="onCancel()" [disabled]="loading()" aria-label="Close">
+    <mat-icon>close</mat-icon>
+  </button>
+</div>
+
+<mat-dialog-content>
+  <form [formGroup]="form" class="dialog-form" id="createProductForm" (ngSubmit)="onSubmit()">
+
+    <!-- Name -->
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Product Name</mat-label>
+      <input
+        matInput
+        formControlName="name"
+        placeholder="e.g. Wireless Headphones"
+        maxlength="100"
+      />
+      <mat-icon matSuffix class="field-icon">label</mat-icon>
+      <mat-hint align="end">{{ form.controls.name.value.length }}&thinsp;/&thinsp;100</mat-hint>
+      @if (form.controls.name.touched && form.controls.name.hasError('required')) {
+        <mat-error>Product name is required</mat-error>
+      }
+    </mat-form-field>
+
+    <!-- Description -->
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Description</mat-label>
+      <textarea
+        matInput
+        formControlName="description"
+        placeholder="Describe what makes this product special..."
+        rows="3"
+        maxlength="500"
+      ></textarea>
+      <mat-hint align="end">{{ form.controls.description.value.length }}&thinsp;/&thinsp;500</mat-hint>
+      @if (form.controls.description.touched && form.controls.description.hasError('required')) {
+        <mat-error>Description is required</mat-error>
+      }
+    </mat-form-field>
+
+    <!-- Price -->
+    <mat-form-field appearance="outline" class="price-field">
+      <mat-label>Price</mat-label>
+      <span matTextPrefix class="currency-prefix">£&nbsp;</span>
+      <input
+        matInput
+        type="number"
+        formControlName="price"
+        min="0.01"
+        step="0.01"
+        placeholder="0.00"
+      />
+      @if (form.controls.price.touched && form.controls.price.hasError('required')) {
+        <mat-error>Price is required</mat-error>
+      }
+      @if (form.controls.price.touched && form.controls.price.hasError('min')) {
+        <mat-error>Must be greater than £0</mat-error>
+      }
+    </mat-form-field>
+
+    <!-- Colour picker -->
+    <div class="colour-picker-section" [class.has-error]="form.controls.colour.touched && form.controls.colour.hasError('required')">
+      <div class="colour-picker-header">
+        <span class="colour-picker-label">Colour</span>
+        @if (form.controls.colour.value) {
+          <span class="selected-colour-badge">
+            <span class="badge-dot" [style.background]="form.controls.colour.value.toLowerCase()"></span>
+            {{ form.controls.colour.value }}
+          </span>
+        }
+      </div>
+      <div class="colour-grid">
+        @for (colour of colours; track colour) {
+          <button
+            type="button"
+            class="colour-swatch"
+            [class.selected]="form.controls.colour.value === colour"
+            [style.--swatch-bg]="colour.toLowerCase()"
+            (click)="selectColour(colour)"
+            [matTooltip]="colour"
+            matTooltipPosition="above"
+          >
+            @if (form.controls.colour.value === colour) {
+              <mat-icon class="swatch-check">check</mat-icon>
+            }
+          </button>
+        }
+      </div>
+      @if (form.controls.colour.touched && form.controls.colour.hasError('required')) {
+        <p class="colour-error">Please select a colour</p>
+      }
+    </div>
+
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions>
+  <button
+    class="submit-btn"
+    (click)="onSubmit()"
+    [disabled]="form.invalid || loading()"
+    [class.is-loading]="loading()"
+    type="button"
+  >
+    <span class="btn-shimmer"></span>
+    <span class="btn-content">
+      @if (loading()) {
+        <span class="loading-ring">
+          <svg viewBox="0 0 24 24" class="ring-svg">
+            <circle cx="12" cy="12" r="9" class="ring-track" />
+            <circle cx="12" cy="12" r="9" class="ring-fill" />
+          </svg>
+        </span>
+        <span>Creating product…</span>
+      } @else {
+        <mat-icon class="btn-icon">add_circle</mat-icon>
+        <span>Create Product</span>
+      }
+    </span>
+  </button>
+
+  <button mat-button (click)="onCancel()" [disabled]="loading()" class="cancel-btn">
+    Cancel
+  </button>
+</mat-dialog-actions>

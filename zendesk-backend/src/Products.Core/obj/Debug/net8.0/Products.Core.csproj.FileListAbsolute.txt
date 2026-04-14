@@ -1,0 +1,11 @@
+D:\My Apps\ZenDesk Labs\zendesk-backend\src\Products.Core\bin\Debug\net8.0\Products.Core.deps.json
+D:\My Apps\ZenDesk Labs\zendesk-backend\src\Products.Core\bin\Debug\net8.0\Products.Core.dll
+D:\My Apps\ZenDesk Labs\zendesk-backend\src\Products.Core\bin\Debug\net8.0\Products.Core.pdb
+D:\My Apps\ZenDesk Labs\zendesk-backend\src\Products.Core\obj\Debug\net8.0\Products.Core.GeneratedMSBuildEditorConfig.editorconfig
+D:\My Apps\ZenDesk Labs\zendesk-backend\src\Products.Core\obj\Debug\net8.0\Products.Core.AssemblyInfoInputs.cache
+D:\My Apps\ZenDesk Labs\zendesk-backend\src\Products.Core\obj\Debug\net8.0\Products.Core.AssemblyInfo.cs
+D:\My Apps\ZenDesk Labs\zendesk-backend\src\Products.Core\obj\Debug\net8.0\Products.Core.csproj.CoreCompileInputs.cache
+D:\My Apps\ZenDesk Labs\zendesk-backend\src\Products.Core\obj\Debug\net8.0\Products.Core.dll
+D:\My Apps\ZenDesk Labs\zendesk-backend\src\Products.Core\obj\Debug\net8.0\refint\Products.Core.dll
+D:\My Apps\ZenDesk Labs\zendesk-backend\src\Products.Core\obj\Debug\net8.0\Products.Core.pdb
+D:\My Apps\ZenDesk Labs\zendesk-backend\src\Products.Core\obj\Debug\net8.0\ref\Products.Core.dll

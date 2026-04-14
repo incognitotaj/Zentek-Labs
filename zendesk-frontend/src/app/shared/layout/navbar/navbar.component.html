@@ -1,0 +1,27 @@
+<mat-toolbar class="navbar">
+  <a routerLink="/products" class="brand">
+    <mat-icon class="brand-icon">inventory_2</mat-icon>
+    <span class="brand-name">Zentek Labs</span>
+  </a>
+
+  <span class="spacer"></span>
+
+  @if (authService.isLoggedIn()) {
+    <nav class="nav-links">
+      <a mat-button routerLink="/products" routerLinkActive="active-link">
+        <mat-icon>grid_view</mat-icon>
+        Products
+      </a>
+    </nav>
+
+    <button
+      mat-icon-button
+      (click)="logout()"
+      matTooltip="Sign out"
+      aria-label="Sign out"
+      class="logout-btn"
+    >
+      <mat-icon>logout</mat-icon>
+    </button>
+  }
+</mat-toolbar>

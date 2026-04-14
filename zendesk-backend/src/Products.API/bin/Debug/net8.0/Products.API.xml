@@ -1,0 +1,40 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Products.API</name>
+    </assembly>
+    <members>
+        <member name="M:Products.API.Controllers.AuthController.GetToken(Products.API.Controllers.LoginRequest)">
+            <summary>
+            Issues a JWT for demonstration purposes.
+            In production this would validate credentials against an identity store.
+            </summary>
+        </member>
+        <member name="T:Products.API.Controllers.LoginRequest">
+            <summary>Credentials for obtaining a JWT token.</summary>
+            <param name="Username">The username to authenticate with.</param>
+            <param name="Password">The password to authenticate with.</param>
+        </member>
+        <member name="M:Products.API.Controllers.LoginRequest.#ctor(System.String,System.String)">
+            <summary>Credentials for obtaining a JWT token.</summary>
+            <param name="Username">The username to authenticate with.</param>
+            <param name="Password">The password to authenticate with.</param>
+        </member>
+        <member name="P:Products.API.Controllers.LoginRequest.Username">
+            <summary>The username to authenticate with.</summary>
+        </member>
+        <member name="P:Products.API.Controllers.LoginRequest.Password">
+            <summary>The password to authenticate with.</summary>
+        </member>
+        <member name="M:Products.API.Controllers.ProductsController.GetAll(System.String,System.Threading.CancellationToken)">
+            <summary>
+            Returns all products. Optionally filter by colour using the ?colour= query parameter.
+            </summary>
+        </member>
+        <member name="M:Products.API.Controllers.ProductsController.Create(Products.Application.DTOs.CreateProductRequest,System.Threading.CancellationToken)">
+            <summary>
+            Creates a new product.
+            </summary>
+        </member>
+    </members>
+</doc>

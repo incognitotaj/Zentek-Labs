@@ -1,0 +1,114 @@
+<div class="product-list-page">
+  <!-- Page header -->
+  <div class="page-header">
+    <div class="header-text">
+      <h1 class="page-title">
+        <mat-icon class="title-icon">inventory_2</mat-icon>
+        Products
+      </h1>
+      <p class="page-subtitle">
+        @if (!loading() && !error()) {
+          {{ filteredCount }} product{{ filteredCount === 1 ? '' : 's' }}
+          @if (selectedColour !== 'All') {
+            &nbsp;&bull; filtered by <strong>{{ selectedColour }}</strong>
+          }
+        }
+      </p>
+    </div>
+
+    <button mat-flat-button (click)="openCreateDialog()" class="add-btn">
+      <mat-icon>add</mat-icon>
+      New Product
+    </button>
+  </div>
+
+  <!-- Colour filter bar -->
+  <div class="filter-bar">
+    <div class="filter-chips" role="group" aria-label="Filter products by colour">
+      @for (colour of colours; track colour) {
+        <button
+          type="button"
+          class="filter-chip"
+          [class.active]="selectedColour === colour"
+          [attr.aria-pressed]="selectedColour === colour"
+          (click)="setColour(colour)"
+        >
+          @if (colour === 'All') {
+            <mat-icon class="chip-icon">palette</mat-icon>
+          } @else {
+            <span class="chip-dot" [style.background]="colour.toLowerCase()"></span>
+          }
+          <span class="chip-label">{{ colour }}</span>
+          @if (selectedColour === colour) {
+            <mat-icon class="chip-check">check</mat-icon>
+          }
+        </button>
+      }
+    </div>
+  </div>
+
+  <!-- Loading state -->
+  @if (loading()) {
+    <div class="state-center">
+      <mat-spinner diameter="56" />
+      <p>Loading products…</p>
+    </div>
+  }
+
+  <!-- Error state -->
+  @if (!loading() && error()) {
+    <div class="state-center">
+      <mat-icon class="state-icon error-icon">error_outline</mat-icon>
+      <p>{{ error() }}</p>
+      <button mat-stroked-button (click)="loadProducts()">
+        <mat-icon>refresh</mat-icon>
+        Retry
+      </button>
+    </div>
+  }
+
+  <!-- Empty state -->
+  @if (!loading() && !error() && products().length === 0) {
+    <div class="state-center">
+      <mat-icon class="state-icon empty-icon">inventory</mat-icon>
+      <p>No products found{{ selectedColour !== 'All' ? ' for this colour' : '' }}.</p>
+      <button mat-flat-button (click)="openCreateDialog()">
+        <mat-icon>add</mat-icon>
+        Add the first product
+      </button>
+    </div>
+  }
+
+  <!-- Products grid -->
+  @if (!loading() && !error() && products().length > 0) {
+    <div class="products-grid">
+      @for (product of products(); track trackById($index, product)) {
+        <mat-card class="product-card">
+          <div class="colour-banner" [style.background]="getColourStyle(product.colour)"></div>
+          <mat-card-header>
+            <mat-card-title class="product-name">{{ product.name }}</mat-card-title>
+            <mat-card-subtitle class="product-price">
+              {{ product.price | currency:'GBP':'symbol':'1.2-2' }}
+            </mat-card-subtitle>
+          </mat-card-header>
+
+          <mat-card-content>
+            <p class="product-description">{{ product.description }}</p>
+
+            <div class="product-meta">
+              <mat-chip class="colour-chip">
+                <span class="chip-dot" [style.background]="getColourStyle(product.colour)"></span>
+                {{ product.colour }}
+              </mat-chip>
+
+              <span class="product-date" [matTooltip]="product.createdAt | date:'medium'">
+                <mat-icon class="date-icon">schedule</mat-icon>
+                {{ product.createdAt | date:'d MMM y' }}
+              </span>
+            </div>
+          </mat-card-content>
+        </mat-card>
+      }
+    </div>
+  }
+</div>

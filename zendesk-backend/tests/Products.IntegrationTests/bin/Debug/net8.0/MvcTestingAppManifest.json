@@ -1,0 +1,6 @@
+{
+  "Products.API, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "D:\\My Apps\\ZenDesk Labs\\zendesk-backend\\src\\Products.API",
+  "Products.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "D:\\My Apps\\ZenDesk Labs\\zendesk-backend\\src\\Products.Application",
+  "Products.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "D:\\My Apps\\ZenDesk Labs\\zendesk-backend\\src\\Products.Core",
+  "Products.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "D:\\My Apps\\ZenDesk Labs\\zendesk-backend\\src\\Products.Infrastructure"
+}
